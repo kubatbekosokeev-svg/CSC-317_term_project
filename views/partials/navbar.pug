@@ -1,0 +1,9 @@
+header.navbar
+  a.logo(href="/") Manas Protein
+  nav
+    a(href="/shop") Shop
+    each c in categories
+      a(href=`/shop/${c.slug}`)= c.name
+    a(href="/login") Log in
+    a(href="/profile") Profile
+    a(href="/cart") Cart

@@ -1,0 +1,16 @@
+{
+  "name": "manas-protein",
+  "version": "1.0.0",
+  "description": "Manas Protein - CSC 317 term project",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "author": "Kuba Osokeev, Atai",
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "express": "^5.3.0",
+    "pug": "^3.0.4"
+  }
+}

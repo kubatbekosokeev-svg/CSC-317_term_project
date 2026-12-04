@@ -1,0 +1,12 @@
+extends ../layout
+
+block content
+  .form-box
+    h1 Log in
+    form(action="/login" method="POST")
+      label(for="email") Email
+      input#email(type="email" name="email" required)
+      label(for="password") Password
+      input#password(type="password" name="password" required)
+      button.button(type="submit") Log in
+    p Don't have an account? Sign up (coming soon)

@@ -1,0 +1,15 @@
+extends ../layout
+include ../partials/product-card
+
+block content
+  section.hero
+    h1 Manas Protein
+    p More protein, fewer calories.
+    a.button(href="/shop") Shop now
+    img.hero-img(src="/images/hero/hero-bars.svg" alt="Protein bars")
+
+  section
+    h2 Popular
+    .grid
+      each p in products
+        +productCard(p)

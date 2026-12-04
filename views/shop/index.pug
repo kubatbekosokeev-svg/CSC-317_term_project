@@ -1,0 +1,12 @@
+extends ../layout
+include ../partials/product-card
+
+block content
+  h1= heading
+  p.filters
+    a(href="/shop") All
+    each c in categories
+      a(href=`/shop/${c.slug}`)= c.name
+  .grid
+    each p in products
+      +productCard(p)

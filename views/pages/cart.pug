@@ -1,0 +1,18 @@
+extends ../layout
+
+block content
+  h1 Cart
+  table.cart
+    tr
+      th Product
+      th Qty
+      th Price
+    each item in items
+      tr
+        td
+          a(href=`/products/${item.product.slug}`)= item.product.name
+        td= item.qty
+        td $#{item.product.price * item.qty}
+  p.total Total: $#{total}
+  //- TODO (Part 3): checkout page
+  button.button(type="button") Checkout

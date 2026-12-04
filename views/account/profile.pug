@@ -1,0 +1,22 @@
+extends ../layout
+
+block content
+  h1 Profile
+  p
+    strong Name:
+    |  #{user.name}
+  p
+    strong Email:
+    |  #{user.email}
+
+  h2 Past orders
+  table.cart
+    tr
+      th Order #
+      th Date
+      th Total
+    each o in orders
+      tr
+        td= o.number
+        td= o.date
+        td $#{o.total}

@@ -1,0 +1,8 @@
+//- product card, used on the home page and the shop pages
+mixin productCard(p)
+  .card
+    a(href=`/products/${p.slug}`)
+      img(src=p.image alt=p.name)
+    h3
+      a(href=`/products/${p.slug}`)= p.name
+    p.price $#{p.price}

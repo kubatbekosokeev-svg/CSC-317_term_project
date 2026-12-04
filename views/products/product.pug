@@ -1,0 +1,20 @@
+extends ../layout
+
+block content
+  .product
+    img(src=product.image alt=product.name)
+    div
+      h1= product.name
+      p= product.description
+      p.price $#{product.price} - #{product.size}
+      table.stats
+        tr
+          each s in product.stats
+            th= s.label
+        tr
+          each s in product.stats
+            td= s.value
+      //- TODO (Part 3): make this button actually add to the cart
+      button.button(type="button") Add to cart
+      p
+        a(href="/shop") Back to shop
