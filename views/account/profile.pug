@@ -3,20 +3,33 @@ extends ../layout
 block content
   h1 Profile
   p
-    strong Name:
-    |  #{user.name}
+    strong Username:
+    |  #{user.username}
   p
-    strong Email:
-    |  #{user.email}
+    strong Member since:
+    |  #{user.created_at.slice(0, 10)}
+  p
+    strong Items in cart:
+    |  #{cartCount}
+    a(href="/cart") (view cart)
 
   h2 Past orders
-  table.cart
-    tr
-      th Order #
-      th Date
-      th Total
-    each o in orders
+  if orders.length
+    table.cart
       tr
-        td= o.number
-        td= o.date
-        td $#{o.total}
+        th Order #
+        th Date
+        th Items
+        th Total
+      each o in orders
+        tr
+          td
+            a(href=`/orders/${o.id}`) ##{o.id}
+          td= o.created_at.slice(0, 10)
+          td= o.items.map((i) => `${i.name} × ${i.quantity}`).join(', ')
+          td= money(o.total)
+  else
+    p.muted No orders yet.
+
+  p
+    a(href="/logout") Log out

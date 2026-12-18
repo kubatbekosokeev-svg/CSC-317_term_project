@@ -1,9 +1,20 @@
 header.navbar
-  a.logo(href="/") Manas Protein
-  nav
-    a(href="/shop") Shop
+  .nav-top
+    a.logo(href="/") Manas Protein
+    form.search(action="/search" method="GET" role="search")
+      input(type="search" name="q" placeholder="Search products" value=searchQuery aria-label="Search products")
+      button(type="submit") Search
+    nav.nav-account
+      if user
+        a(href="/profile") #{user.username}
+        a(href="/logout") Log out
+      else
+        a(href="/login") Log in
+        a(href="/register") Sign up
+      a.cart-link(href="/cart") Cart (#{cartCount})
+  nav.nav-links
+    a(href="/shop") Shop all
     each c in categories
       a(href=`/shop/${c.slug}`)= c.name
-    a(href="/login") Log in
-    a(href="/profile") Profile
-    a(href="/cart") Cart
+    a(href="/about") About
+    a(href="/faq") FAQ

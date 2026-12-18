@@ -1,3 +1,5 @@
+include partials/product-card
+
 doctype html
 html(lang="en")
   head
@@ -8,5 +10,7 @@ html(lang="en")
   body
     include partials/navbar
     main
+      if flash
+        p.flash(class=`flash-${flash.type}`)= flash.text
       block content
     include partials/footer

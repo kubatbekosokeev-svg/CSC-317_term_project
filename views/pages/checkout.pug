@@ -1,0 +1,38 @@
+extends ../layout
+
+block content
+  h1 Checkout
+  .checkout
+    form.form-box.wide(action="/checkout" method="POST")
+      if errors.length
+        ul.errors
+          each e in errors
+            li= e
+      h2 Shipping
+      label(for="fullName") Full name
+      input#fullName(type="text" name="fullName" value=values.fullName required)
+      label(for="address") Address
+      input#address(type="text" name="address" value=values.address required)
+      label(for="city") City
+      input#city(type="text" name="city" value=values.city required)
+      label(for="zip") ZIP code
+      input#zip(type="text" name="zip" value=values.zip inputmode="numeric" required)
+
+      h2 Payment
+      p.notice Mock payment for a class project. Nothing is charged. Use the test card 4242 4242 4242 4242.
+      label(for="cardNumber") Card number
+      input#cardNumber(type="text" name="cardNumber" inputmode="numeric" autocomplete="off" placeholder="4242 4242 4242 4242" required)
+      label(for="expiry") Expiry (MM/YY)
+      input#expiry(type="text" name="expiry" value=values.expiry placeholder="12/28" required)
+      button.button(type="submit") Place order
+
+    .summary
+      h2 Order summary
+      table.cart
+        each item in cart.items
+          tr
+            td #{item.name} × #{item.quantity}
+            td= money(item.line_total)
+      p Subtotal: #{money(cart.subtotal)}
+      p Shipping: #{cart.shipping === 0 ? 'Free' : money(cart.shipping)}
+      p.total Total: #{money(cart.total)}

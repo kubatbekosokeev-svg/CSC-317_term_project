@@ -1,73 +1,51 @@
 const express = require('express');
+const session = require('express-session');
 const path = require('path');
-const { categories, products } = require('./data/products');
+
+const products = require('./models/products'); // also opens the database
+const { loadUser } = require('./middleware/auth');
 
 const app = express();
-const PORT = 3000;
+const PORT = process.env.PORT || 3000;
 
+// Pug templates live in /views
 app.set('view engine', 'pug');
 app.set('views', path.join(__dirname, 'views'));
 
+// Read form data, serve CSS and images from /public
 app.use(express.urlencoded({ extended: false }));
 app.use(express.static(path.join(__dirname, 'public')));
 
-// so the navbar can list the categories on every page
-app.locals.categories = categories;
+// Sessions remember who is logged in (a cookie holds the session id)
+app.use(session({
+  secret: process.env.SESSION_SECRET || 'manas-protein-dev-secret',
+  resave: false,
+  saveUninitialized: false,
+  cookie: { httpOnly: true, maxAge: 1000 * 60 * 60 * 24 } // 1 day
+}));
 
-// Home
-app.get('/', (req, res) => {
-  res.render('pages/home', { title: 'Home', products: products.slice(0, 3) });
+// so the navbar can list the categories on every page (read once from the database)
+app.locals.categories = products.getCategories();
+app.locals.money = (n) => `$${Number(n).toFixed(2)}`;
+
+// Logged-in user and cart count for every page
+app.use(loadUser);
+
+// Routes
+app.use(require('./routes/pages'));
+app.use(require('./routes/shop'));
+app.use(require('./routes/auth'));
+app.use(require('./routes/cart'));
+
+// 404: no route matched
+app.use((req, res) => {
+  res.status(404).render('pages/404', { title: 'Not found' });
 });
 
-// Shop (all products)
-app.get('/shop', (req, res) => {
-  res.render('shop/index', { title: 'Shop', heading: 'All products', products });
-});
-
-// Category pages: /shop/bars, /shop/powders
-app.get('/shop/:category', (req, res) => {
-  const category = categories.find((c) => c.slug === req.params.category);
-  if (!category) return res.status(404).send('Category not found');
-  const list = products.filter((p) => p.category === category.slug);
-  res.render('shop/index', { title: category.name, heading: category.name, products: list });
-});
-
-// Product pages: /products/salted-caramel-bar etc.
-app.get('/products/:slug', (req, res) => {
-  const product = products.find((p) => p.slug === req.params.slug);
-  if (!product) return res.status(404).send('Product not found');
-  res.render('products/product', { title: product.name, product });
-});
-
-// Cart (sample items for now)
-// TODO (Part 3): real cart that saves what the user adds
-app.get('/cart', (req, res) => {
-  const items = [
-    { product: products[0], qty: 2 },
-    { product: products[2], qty: 1 }
-  ];
-  const total = items.reduce((sum, i) => sum + i.product.price * i.qty, 0);
-  res.render('pages/cart', { title: 'Cart', items, total });
-});
-
-// Login
-app.get('/login', (req, res) => {
-  res.render('account/login', { title: 'Log in' });
-});
-
-// TODO (Part 3): check the email and password against the database
-app.post('/login', (req, res) => {
-  res.redirect('/profile');
-});
-
-// Profile (sample user for now)
-app.get('/profile', (req, res) => {
-  const user = { name: 'Sample User', email: 'user@example.com' };
-  const orders = [
-    { number: 1001, date: 'Nov 28, 2026', total: 72 },
-    { number: 1002, date: 'Nov 14, 2026', total: 54 }
-  ];
-  res.render('account/profile', { title: 'Profile', user, orders });
+// 500: something crashed
+app.use((err, req, res, next) => {
+  console.error(err);
+  res.status(500).render('pages/404', { title: 'Error', error: true });
 });
 
 app.listen(PORT, () => {

@@ -1,12 +1,18 @@
 extends ../layout
 
 block content
+  p.breadcrumbs
+    a(href="/shop") Shop
+    |  /
+    a(href=`/shop/${product.category_slug}`)= product.category_name
+    |  / #{product.name}
+
   .product
     img(src=product.image alt=product.name)
     div
       h1= product.name
       p= product.description
-      p.price $#{product.price} - #{product.size}
+      p.price #{money(product.price)} - #{product.size}
       table.stats
         tr
           each s in product.stats
@@ -14,7 +20,23 @@ block content
         tr
           each s in product.stats
             td= s.value
-      //- TODO (Part 3): make this button actually add to the cart
-      button.button(type="button") Add to cart
+
+      form.add-to-cart(action="/cart/add" method="POST")
+        input(type="hidden" name="slug" value=product.slug)
+        input(type="hidden" name="back" value="product")
+        label(for="qty") Quantity
+        select#qty(name="qty")
+          each n in [1, 2, 3, 4, 5]
+            option(value=n)= n
+        button.button(type="submit") Add to cart
+      if !user
+        p.muted You need to log in to add items to your cart.
       p
         a(href="/shop") Back to shop
+
+  if related.length
+    section
+      h2 More #{product.category_name.toLowerCase()}
+      .grid
+        each p in related
+          +productCard(p)

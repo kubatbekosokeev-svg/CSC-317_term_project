@@ -1,0 +1,10 @@
+extends ../layout
+
+block content
+  if error
+    h1 Something went wrong
+    p Please try again.
+  else
+    h1 Page not found
+    p The page you asked for doesn't exist.
+  a.button(href="/shop") Go to the shop

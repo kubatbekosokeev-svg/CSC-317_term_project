@@ -1,8 +1,9 @@
-//- product card, used on the home page and the shop pages
+//- product card, used on the home, shop and search pages
 mixin productCard(p)
   .card
     a(href=`/products/${p.slug}`)
       img(src=p.image alt=p.name)
+    p.card-category= p.category_name
     h3
       a(href=`/products/${p.slug}`)= p.name
-    p.price $#{p.price}
+    p.price= money(p.price)

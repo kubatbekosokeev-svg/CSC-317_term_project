@@ -1,0 +1,26 @@
+extends ../layout
+
+block content
+  h1 Order ##{order.id}
+  p Thank you, #{order.full_name}. Your order was placed on #{order.created_at} (UTC).
+  table.cart
+    tr
+      th Product
+      th Quantity
+      th Price
+    each item in order.items
+      tr
+        td
+          a(href=`/products/${item.slug}`)= item.name
+        td= item.quantity
+        td= money(item.line_total)
+  .totals
+    p Subtotal: #{money(order.subtotal)}
+    p Shipping: #{order.shipping === 0 ? 'Free' : money(order.shipping)}
+    p.total Total: #{money(order.total)}
+  p Shipping to: #{order.address}, #{order.city} #{order.zip}
+  p Paid with mock card ending in #{order.card_last4}
+  p
+    a.button(href="/shop") Keep shopping
+    |
+    a(href="/profile") View all orders

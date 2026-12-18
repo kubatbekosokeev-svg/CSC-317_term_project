@@ -1,12 +1,12 @@
 extends ../layout
-include ../partials/product-card
 
 block content
   h1= heading
   p.filters
-    a(href="/shop") All
+    a(href="/shop" class=(activeCategory ? '' : 'active')) All
     each c in categories
-      a(href=`/shop/${c.slug}`)= c.name
+      a(href=`/shop/${c.slug}` class=(activeCategory === c.slug ? 'active' : ''))= c.name
+  p.muted #{products.length} products
   .grid
     each p in products
       +productCard(p)

@@ -1,5 +1,4 @@
 extends ../layout
-include ../partials/product-card
 
 block content
   section.hero
@@ -13,3 +12,9 @@ block content
     .grid
       each p in products
         +productCard(p)
+
+  section
+    h2 Shop by category
+    .category-list
+      each c in categories
+        a.category-tile(href=`/shop/${c.slug}`)= c.name

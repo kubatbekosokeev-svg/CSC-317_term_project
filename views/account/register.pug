@@ -1,0 +1,19 @@
+extends ../layout
+
+block content
+  .form-box
+    h1 Sign up
+    if errors.length
+      ul.errors
+        each e in errors
+          li= e
+    form(action="/register" method="POST")
+      label(for="username") Username
+      input#username(type="text" name="username" value=values.username autocomplete="username" required)
+      label(for="password") Password
+      input#password(type="password" name="password" autocomplete="new-password" minlength="6" required)
+      label(for="confirm") Confirm password
+      input#confirm(type="password" name="confirm" autocomplete="new-password" minlength="6" required)
+      button.button(type="submit") Create account
+    p Already have an account?
+      a(href="/login") Log in

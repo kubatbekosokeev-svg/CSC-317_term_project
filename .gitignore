@@ -1,3 +1,7 @@
 node_modules/
 .DS_Store
 npm-debug.log*
+
+# the SQLite database is created when the server starts
+db/*.db
+db/*.db-journal

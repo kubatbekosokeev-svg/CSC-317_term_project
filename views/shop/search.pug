@@ -1,0 +1,18 @@
+extends ../layout
+
+block content
+  h1 Search
+  form.search-page(action="/search" method="GET")
+    input(type="search" name="q" value=q placeholder="Try bar, whey, vanilla..." aria-label="Search products")
+    button.button(type="submit") Search
+
+  if q
+    p.muted #{results.length} result#{results.length === 1 ? '' : 's'} for "#{q}"
+    if results.length
+      .grid
+        each p in results
+          +productCard(p)
+    else
+      p No products found. Try another word or
+        a(href="/shop") browse the shop
+        | .

@@ -1,0 +1,19 @@
+extends ../layout
+
+block content
+  h1 FAQ
+
+  -
+    const faqs = [
+      ['Do I need an account to shop?', 'You can browse without one. To add items to your cart and check out, sign up or log in.'],
+      ['Will my cart be saved?', 'Yes. Your cart is saved to your account, so it is still there when you log out and log back in.'],
+      ['How much is shipping?', 'Shipping is free on orders over $60. Otherwise it is $6.'],
+      ['Is the payment real?', 'No. This is a class project, so checkout uses a mock payment. Use the test card 4242 4242 4242 4242.'],
+      ['Where can I see my orders?', 'Log in and open your profile. Every order you placed is listed there.'],
+      ['How do I find a product?', 'Use the search box at the top of every page, or browse by category.']
+    ]
+
+  dl.faq
+    each item in faqs
+      dt= item[0]
+      dd= item[1]
